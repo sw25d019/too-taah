@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Санамсаргүй тоо шалгах</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        padding: 30px;
+      }
+
+      h3 {
+        color: #333;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #000000;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #000000;
+      }
+
+      #hariu {
+        margin-top: 20px;
+        background-color: white;
+        padding: 15px;
+        border-radius: 5px;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+      }
+
+      p {
+        font-size: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h3>Санамсаргүй тоо шалгах тоглоом</h3>
+    <p>1–10 хүртэлх тоог 3 удаа оролдож таагаарай!</p>
+    <button onclick="togloomEhluuleh()">Тоглоом эхлүүлэх</button>
+    <p id="hariu"></p>
+
+    <script>
+      function oroldloguudHaruulah(oroldloguud, nuutsToo) {
+        let text = "<h4>Таны оролдлогууд:</h4>";
+
+        for (let i = 0; i < oroldloguud.length; i++) {
+          let oroldlog = oroldloguud[i];
+          let temdegl = "";
+
+          if (oroldlog === nuutsToo) {
+            temdegl = " ЗӨВ!";
+          } else if (oroldlog < nuutsToo) {
+            temdegl = " Бага";
+          } else {
+            temdegl = " Их";
+          }
+
+          text += `<p>${i + 1}. ${oroldlog} - ${temdegl}</p>`;
+        }
+
+        document.getElementById("hariu").innerHTML = text;
+      }
+
+      function togloomEhluuleh() {
+        const nuutsToo = Math.floor(Math.random() * 10) + 1;
+        let oroldloguud = [];
+        let hojson = false;
+
+        for (let i = 0; i < 3; i++) {
+          let utga = prompt("Та 1-10 хооронд тоо оруулна уу:");
+
+          if (!utga) {
+            alert("Та тоо оруулсангүй!");
+            return;
+          }
+
+          let too = Number(utga);
+          oroldloguud.push(too);
+
+          if (too == nuutsToo) {
+            alert("🎉 Зөв таалаа! Та хожлоо!");
+            hojson = true;
+            break;
+          } else if (too < nuutsToo) {
+            alert("📉 Та арай бага тоо оруулж байна!");
+          } else {
+            alert("📈 Та арай их тоо оруулж байна!");
+          }
+
+          if (i === 2) {
+            alert(`Та 3 оролдлого хийлээ. Зөв хариулт нь ${nuutsToo} байсан.`);
+          }
+        }
+
+        oroldloguudHaruulah(oroldloguud, nuutsToo);
+
+        if (hojson) {
+          document.getElementById("hariu").innerHTML +=
+            "<p style='color: green; font-weight: bold;'>🎉 Баяр хүргэе! Та хожлоо!</p>";
+        } else {
+          document.getElementById(
+            "hariu"
+          ).innerHTML += `<p style='color: red; font-weight: bold;'>Зөв хариулт нь ${nuutsToo} байсан.</p>`;
+        }
+      }
+    </script>
+  </body>
+</html>
